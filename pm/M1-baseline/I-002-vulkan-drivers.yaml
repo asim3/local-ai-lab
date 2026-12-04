@@ -1,6 +1,6 @@
 id: I-002
 title: Install Mesa Vulkan drivers and verify the iGPU with vulkaninfo
-status: todo
+status: blocked
 priority: high
 repo: local-ai-lab
 spec: Phases (agreed order), 1
@@ -22,4 +22,8 @@ links:
   - I-001
   related: []
   duplicate_of: null
-notes: []
+notes:
+- date: "2026-12-04"
+  text: 'Blocked until the owner runs, on the Beelink (needs his sudo password): sudo apt install -y vulkan-tools
+    libvulkan-dev glslc spirv-headers cmake. Mesa 26.0.8 (RADV) and the Vulkan loader are already installed;
+    the packages are the ones llama.cpp''s docs/build.md lists for Ubuntu, plus vulkan-tools and cmake.'
