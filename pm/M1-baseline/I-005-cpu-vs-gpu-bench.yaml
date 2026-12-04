@@ -4,8 +4,9 @@ status: todo
 priority: high
 repo: local-ai-lab
 spec: Phases (agreed order), 1
-context: The phase's gate needs two tokens-per-second numbers. Other repos' Docker stacks share the memory,
-  so the owner stops them before the run.
+context: The phase's gate needs two tokens-per-second numbers. Other repos' Docker stacks and the desktop
+  apps share the memory, so the owner frees it before the run. I-001 found the desktop apps hold far
+  more of it than the containers.
 scope:
   in:
   - llama-bench with -ngl 0 and with all layers offloaded, prompt processing and generation
@@ -13,7 +14,7 @@ scope:
   out:
   - Tuning flags beyond threads and offload
 acceptance:
-- text: The owner has stopped the other Docker stacks for the run
+- text: The owner has stopped the other Docker stacks and closed large desktop apps for the run
   done: false
 - text: CPU-only and GPU-offloaded tokens per second are recorded in the README, with the llama.cpp version
     and command

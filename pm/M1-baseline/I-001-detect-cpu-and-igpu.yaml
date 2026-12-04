@@ -1,6 +1,6 @@
 id: I-001
 title: Detect the Beelink's CPU and integrated GPU
-status: todo
+status: done
 priority: high
 repo: local-ai-lab
 spec: Phases (agreed order), 1
@@ -14,11 +14,11 @@ scope:
   - Changing BIOS settings
 acceptance:
 - text: The CPU model, threads and AVX2 support are recorded
-  done: false
+  done: true
 - text: The integrated GPU is identified by lspci with its kernel driver
-  done: false
+  done: true
 - text: Total, visible and free memory, and the GPU's share, are recorded
-  done: false
+  done: true
 links:
   depends_on: []
   related: []
