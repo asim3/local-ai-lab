@@ -15,8 +15,10 @@ A public learning lab (MIT) on the owner's Beelink mini PC: llama.cpp with Vulka
 
 ## Decisions
 
-- **Easy decisions:** make them quickly, and add each to [DECISIONS.md](DECISIONS.md), tagged **[Claude]**. The owner reviews them all in one artifact, which is republished when the list changes.
-- **Hard decisions are his:** present each as an artifact with Agree and Disagree buttons. Disagree means change; he says what to change afterwards. Record his answer in the issue's notes.
+- **Easy decisions:** make them quickly, and add each to [DECISIONS.md](DECISIONS.md) as a `D` row, tagged **[Claude]**.
+- **Hard decisions are his:** add each to DECISIONS.md's *For the owner* table as an `O` row, with your recommendation. He answers Agree or Disagree; Disagree means change, and he says what afterwards. Record his answer in the issue's notes or SPEC.md.
+- **One review page holds both:** the artifact "local-ai-lab decisions", slug `c086c1af-efff-425c-8da5-12b865790f4c` (https://claude.ai/artifact/Qmtfk89to2Jzsp5Gv7TA8b), private to the owner. After changing DECISIONS.md, run `python3 scripts/decisions_page.py` and republish `build/decisions.html` as its `index.html` with `publish_files` (slug and the live version from `get_artifact`). Its db rules let only the owner write.
+- **Read his answers** with `db_list` on that slug, collection `answers`: one document per decision ID, with `answer` (`keep`, `change`, `agree` or `disagree`), an optional `note`, and `at`. Act on each `change` or `disagree`, mark it in DECISIONS.md, then delete its document with `db_write` once handled.
 
 ## Rules
 

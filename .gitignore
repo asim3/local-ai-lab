@@ -11,3 +11,6 @@ venv/
 models/
 *.gguf
 llama.cpp/
+
+# Generated pages
+build/

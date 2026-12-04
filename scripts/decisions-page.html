@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>local-ai-lab decisions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Outfit:wght@600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a review sheet the owner signs off, often on his phone
+   IDEA a proof sheet with a sign-off margin: each decision a ruled row, marked keep or change
+   PICTURE a tally strip in the top band: one tile per decision, filled in as it is answered, counts beside it
+   COLOUR sky #4fb3e8 band, white ground, ink #10223a, orange #ff7a1a for change and what waits; night #0b1726
+   TYPE Outfit 600 for titles and figures, Inter for text
+   LAYOUT band: title and intro left, three counts right, strip full width beneath; then one column of ruled rows, buttons in the right margin; phone: buttons under the text */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1726);--ink:light-dark(#10223a,#e6eff7);--muted:light-dark(#4a5d72,#a3b6c8);--rule:light-dark(#d3e2ee,#22384f);--band:light-dark(#4fb3e8,#12304d);--bandink:light-dark(#06223a,#e6eff7);--ok:light-dark(#10223a,#4fb3e8);--okink:light-dark(#ffffff,#06223a);--neg:#ff7a1a;--negink:#10223a;--code:light-dark(#eaf4fb,#16304a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1040px;margin:0 auto}
+header.band{background:var(--band);color:var(--bandink)}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 48px;align-items:end}
+h1,h2{font-family:Outfit,Inter,sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,48px);text-wrap:balance}
+h2{font-size:24px;margin-bottom:6px}
+.intro{max-width:62ch;margin:12px 0 0}
+.counts{display:flex;gap:28px}
+.counts div{text-align:right}
+.counts b{display:block;font:600 clamp(36px,5vw,52px)/1 Outfit,Inter,sans-serif;font-variant-numeric:tabular-nums}
+.counts span{font-size:14px;white-space:nowrap}
+.strip{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.tile{min-width:52px;height:44px;border-radius:8px;border:2px solid var(--bandink);background:transparent;color:var(--bandink);font:600 14px Inter,sans-serif;cursor:pointer}
+.tile.ok{background:var(--ok);border-color:var(--ok);color:var(--okink)}
+.tile.neg{background:var(--neg);border-color:var(--neg);color:var(--negink)}
+.status{min-height:1.5em;margin:16px 0 0;font-size:14px}
+main .wrap>section{margin-bottom:40px}
+.lede{color:var(--muted);margin:0 0 12px;max-width:66ch}
+h3{font:600 14px Inter,sans-serif;color:var(--muted);margin:24px 0 0}
+.row{display:grid;grid-template-columns:3.2em minmax(0,1fr) auto;gap:4px 20px;padding:16px 0;border-bottom:1px solid var(--rule);align-items:start}
+.row:first-of-type{border-top:2px solid var(--ink)}
+.id{font:600 18px/1.4 Outfit,Inter,sans-serif}
+.what{margin:0;font-weight:600}
+.why{margin:4px 0 0;color:var(--muted)}
+code{font:14px ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--code);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.acts{display:flex;gap:8px}
+.acts button{min-height:44px;min-width:92px;padding:0 16px;border-radius:8px;border:2px solid var(--ink);background:transparent;color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}
+.acts button[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:var(--okink)}
+.acts button.neg[aria-pressed=true]{background:var(--neg);border-color:var(--neg);color:var(--negink)}
+.acts button:disabled{opacity:.45;cursor:default}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--neg);outline-offset:2px}
+.row.neg .id{color:var(--neg)}
+.note{margin-top:10px}
+.note label{display:block;font-size:14px;font-weight:600}
+.note textarea{width:100%;margin-top:4px;font:16px/1.4 Inter,sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--rule);border-radius:8px;padding:8px 10px;resize:vertical}
+.empty{padding:16px 0;border-top:2px solid var(--ink);border-bottom:1px solid var(--rule);margin:0;color:var(--muted)}
+footer{font-size:14px;color:var(--muted);border-top:1px solid var(--rule)}
+footer a{color:inherit}
+@media(max-width:600px){.top{grid-template-columns:minmax(0,1fr)}.counts div{text-align:left}.row{grid-template-columns:2.8em minmax(0,1fr)}.acts{grid-column:2}}
+@media(prefers-reduced-motion:no-preference){.tile,.acts button{transition:background-color .2s,border-color .2s,color .2s}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>local-ai-lab decisions</h1>
+        <p class="intro">Questions that are yours to answer come first, then the decisions Claude made on its own, for your review. Mark each one; Disagree or Change opens a box for what to change. Answers save as you go, and Claude reads them.</p>
+      </div>
+      <div class="counts">
+        <div><b id="c-open">0</b><span>Open</span></div>
+        <div><b id="c-ok">0</b><span>Kept or agreed</span></div>
+        <div><b id="c-neg">0</b><span>To change</span></div>
+      </div>
+    </div>
+    <div class="strip" id="strip" aria-label="Every decision, by answer"></div>
+    <p class="status" id="status" role="status">Loading saved answers…</p>
+  </div>
+</header>
+<main class="band">
+  <div class="wrap">
+    <section aria-labelledby="h-owner">
+      <h2 id="h-owner">Waiting for you</h2>
+      <p class="lede">Hard decisions. Disagree means it changes; say what to change in the box or in the terminal.</p>
+      <div id="owner"></div>
+    </section>
+    <section aria-labelledby="h-review">
+      <h2 id="h-review">Claude's decisions, for review</h2>
+      <p class="lede">Made quickly, each tagged [Claude] in DECISIONS.md. Keep is the default if you leave one open.</p>
+      <div id="review"></div>
+    </section>
+  </div>
+</main>
+<footer class="band">
+  <div class="wrap">Built from <a href="https://github.com/asim3/local-ai-lab/blob/main/DECISIONS.md">DECISIONS.md</a> in asim3/local-ai-lab, as of __BUILT__.</div>
+</footer>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+{
+  const items = JSON.parse(document.getElementById('data').textContent);
+  const answers = {};
+  const busy = {};
+  const KIND = {
+    owner: {pos: 'agree', neg: 'disagree', labels: ['Agree', 'Disagree'], note: 'What should change? (optional)'},
+    review: {pos: 'keep', neg: 'change', labels: ['Keep', 'Change'], note: 'What to change (optional)'}
+  };
+  let db = null;
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+  const md = s => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  const kindOf = d => KIND[d.kind === 'owner' ? 'owner' : 'review'];
+  const say = t => { $('#status').textContent = t; };
+
+  const row = d => {
+    const k = kindOf(d);
+    return `<article class="row" id="r-${esc(d.id)}" data-id="${esc(d.id)}">
+      <div class="id">${esc(d.id)}</div>
+      <div class="txt"><p class="what">${md(d.text)}</p><p class="why">${md(d.why)}</p>
+        <div class="note" hidden><label for="n-${esc(d.id)}">${k.note}</label><textarea id="n-${esc(d.id)}" rows="2"></textarea></div></div>
+      <div class="acts" role="group" aria-label="Your answer to ${esc(d.id)}">
+        <button type="button" data-v="${k.pos}" aria-pressed="false" disabled>${k.labels[0]}</button>
+        <button type="button" data-v="${k.neg}" class="neg" aria-pressed="false" disabled>${k.labels[1]}</button>
+      </div></article>`;
+  };
+
+  const owner = items.filter(d => d.kind === 'owner');
+  const fromHandover = items.filter(d => d.kind === 'handover');
+  const madeHere = items.filter(d => d.kind === 'claude');
+  $('#owner').innerHTML = owner.length ? owner.map(row).join('') : '<p class="empty">Nothing waits for your answer.</p>';
+  $('#review').innerHTML =
+    (fromHandover.length ? '<h3>From the handover</h3>' + fromHandover.map(row).join('') : '') +
+    (madeHere.length ? '<h3>Made while building</h3>' + madeHere.map(row).join('') : '');
+
+  const state = id => {
+    const a = (answers[id] || {}).answer;
+    return a === 'keep' || a === 'agree' ? 'ok' : a === 'change' || a === 'disagree' ? 'neg' : 'open';
+  };
+
+  const paint = id => {
+    const el = document.getElementById('r-' + id);
+    if (!el) return;
+    const a = answers[id] || {answer: '', note: ''};
+    el.querySelectorAll('.acts button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === a.answer)));
+    const neg = state(id) === 'neg';
+    el.classList.toggle('neg', neg);
+    el.querySelector('.note').hidden = !neg;
+    const ta = el.querySelector('textarea');
+    if (document.activeElement !== ta) ta.value = a.note || '';
+  };
+
+  const tally = () => {
+    let ok = 0, neg = 0;
+    $('#strip').innerHTML = items.map(d => {
+      const s = state(d.id);
+      if (s === 'ok') ok++;
+      if (s === 'neg') neg++;
+      return `<button type="button" class="tile ${s}" data-go="${esc(d.id)}" aria-label="${esc(d.id)}: ${s === 'ok' ? 'kept or agreed' : s === 'neg' ? 'to change' : 'open'}">${esc(d.id)}</button>`;
+    }).join('');
+    $('#c-open').textContent = items.length - ok - neg;
+    $('#c-ok').textContent = ok;
+    $('#c-neg').textContent = neg;
+  };
+
+  const paintAll = () => { items.forEach(d => paint(d.id)); tally(); };
+
+  const save = async (id, next) => {
+    if (busy[id]) return;
+    busy[id] = true;
+    const prev = answers[id] ? {...answers[id]} : {answer: '', note: ''};
+    answers[id] = next;
+    paint(id); tally();
+    try {
+      const ref = db.doc('answers/' + id);
+      if (next.answer) await ref.set({answer: next.answer, note: next.note || '', at: new Date().toISOString()});
+      else await ref.delete();
+      say('Saved.');
+    } catch (err) {
+      answers[id] = prev;
+      paint(id); tally();
+      say(err && err.code === 'invalid_argument' ? 'Only the owner can save answers on this page.' : "That answer wasn't saved. Try again.");
+    } finally {
+      busy[id] = false;
+    }
+  };
+
+  document.addEventListener('click', e => {
+    const go = e.target.closest('.tile');
+    if (go) { document.getElementById('r-' + go.dataset.go)?.scrollIntoView({block: 'start'}); return; }
+    const b = e.target.closest('.acts button');
+    if (!b || !db) return;
+    const id = b.closest('.row').dataset.id;
+    const cur = answers[id] || {answer: '', note: ''};
+    save(id, {answer: cur.answer === b.dataset.v ? '' : b.dataset.v, note: cur.note || ''});
+  });
+
+  document.addEventListener('change', e => {
+    const ta = e.target.closest('.note textarea');
+    if (!ta || !db) return;
+    const id = ta.closest('.row').dataset.id;
+    const cur = answers[id] || {answer: '', note: ''};
+    if (cur.answer && ta.value !== (cur.note || '')) save(id, {answer: cur.answer, note: ta.value});
+  });
+
+  paintAll();
+
+  const offline = "Answers can't be saved in this view. Tell Claude in the terminal which IDs to change.";
+  const c = window.claude;
+  if (!c || typeof c.use !== 'function') {
+    say(offline);
+  } else {
+    c.use('db').then(d => {
+      if (!d) { say(offline); return; }
+      db = d;
+      document.querySelectorAll('.acts button').forEach(b => { b.disabled = false; });
+      const timer = setTimeout(() => say("Saved answers can't be reached yet; what you see may be out of date."), 10000);
+      db.collection('answers').onSnapshot(snap => {
+        if (!snap.metadata.fromCache) { clearTimeout(timer); say(''); }
+        for (const k in answers) if (!busy[k]) delete answers[k];
+        snap.docs.forEach(doc => {
+          const v = doc.data();
+          if (v && !busy[doc.id]) answers[doc.id] = {answer: typeof v.answer === 'string' ? v.answer : '', note: typeof v.note === 'string' ? v.note : ''};
+        });
+        paintAll();
+      }, err => {
+        clearTimeout(timer);
+        say("Saved answers can't be loaded (" + (err && err.code ? err.code : 'error') + ').');
+      });
+    }, () => say(offline));
+  }
+}
+</script>
+</body>
+</html>

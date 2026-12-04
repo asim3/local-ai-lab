@@ -1,6 +1,17 @@
 # Decisions
 
-Decisions Claude made on its own, each tagged **[Claude]**, for the owner to review in one artifact. A decision he overturns is changed and marked here. The owner's own decisions are recorded where they apply: in `SPEC.md` or in the notes of a `pm/` issue.
+Decisions Claude made on its own, each tagged **[Claude]**, and the hard decisions that are the owner's. Both go into one review page, an artifact built from this file by `scripts/decisions_page.py`, where he answers each one. A decision he overturns is changed and marked here. Once he answers a hard decision, the answer is also recorded where it applies: in `SPEC.md` or in the notes of a `pm/` issue.
+
+## For the owner
+
+Hard decisions, each with Claude's recommendation. He answers Agree or Disagree; Disagree means change.
+
+| # | Date | Question | Claude's recommendation |
+|---|---|---|---|
+
+None yet.
+
+## Claude's decisions
 
 The handover itself carried three Claude picks, made in the car: Qwen2.5 7B Instruct at Q4_K_M for phase 1, Qwen2.5-VL 7B for phase 2, and comparing Q4_K_M with Q8_0 in phase 4. They are listed as H1 to H3.
 
@@ -19,3 +30,4 @@ The handover itself carried three Claude picks, made in the car: Qwen2.5 7B Inst
 | D8 | 2026-12-04 | The licence reads "Copyright (c) 2026 Asim", as in `openmetadata-dq-lab`. The repo's description on GitHub is "Learning lab: local AI models with llama.cpp and Vulkan on a mini PC, toward on-prem classification and transcription of handwritten Arabic documents". | Same style as his other lab. |
 | D9 | 2026-12-04 | llama.cpp is pinned to its latest stable release, `v1.1.1` (published 2026-12-04), not to one of the nightly `b` builds. | A stable release is the one to repeat numbers on. A later release can replace it in a commit of its own. |
 | D10 | 2026-12-04 | llama.cpp is built without OpenSSL. Models are downloaded by our own `curl` script, with a SHA-256 check, rather than by llama.cpp's `-hf` option. | One fewer package to install, and the download is pinned and checked. |
+| D11 | 2026-12-04 | One review page holds both the owner's hard decisions (Agree or Disagree) and Claude's decisions (Keep or Change), built from this file by a short script. Answers save to the page's own database, which only the owner can write, so Claude reads them without being told. | One link to open on any device. This file stays the only list, and the page never holds a second copy. |
