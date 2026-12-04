@@ -1,0 +1,24 @@
+id: I-017
+title: 'Results table: tokens and seconds per page, and a 50-page day'
+status: todo
+priority: high
+repo: local-ai-lab
+spec: Phases (agreed order), 4
+context: 'The phase''s gate: a table in the README the owner could quote to a customer.'
+scope:
+  in:
+  - Per-page input tokens, output tokens and seconds
+  - Averages for classification and transcription apart
+  - The projected time for a 50-page day
+  out:
+  - Production hardware specs
+acceptance:
+- text: The README holds the results table, with the hardware, model and llama.cpp version it was measured
+    on
+  done: false
+links:
+  depends_on:
+  - I-016
+  related: []
+  duplicate_of: null
+notes: []

@@ -1,0 +1,21 @@
+id: I-007
+title: Phase 1 learning path in the README
+status: todo
+priority: medium
+repo: local-ai-lab
+spec: Phases (agreed order), 1
+context: The README carries a short learning path for each phase, so a reader can repeat it.
+scope:
+  in:
+  - The steps of phase 1 in order, each with its command, and the recorded numbers
+  out: []
+acceptance:
+- text: The README's phase 1 section can be followed from a clean Ubuntu to a server answering
+  done: false
+links:
+  depends_on:
+  - I-005
+  - I-006
+  related: []
+  duplicate_of: null
+notes: []

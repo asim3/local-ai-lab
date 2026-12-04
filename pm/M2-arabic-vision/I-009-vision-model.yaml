@@ -1,0 +1,22 @@
+id: I-009
+title: Run Qwen2.5-VL 7B (model GGUF and mmproj) on one page
+status: todo
+priority: high
+repo: local-ai-lab
+spec: Phases (agreed order), 2
+context: llama.cpp reads images through a multimodal projector (mmproj) beside the language model.
+scope:
+  in:
+  - Download script for the model GGUF and its mmproj, with SHA-256
+  - One page through llama-mtmd-cli, and through llama-server
+  out:
+  - Other vision models, unless Qwen2.5-VL fails to load
+acceptance:
+- text: One handwritten page goes through the model and gets an answer, offloaded to the iGPU
+  done: false
+links:
+  depends_on:
+  - I-003
+  related: []
+  duplicate_of: null
+notes: []

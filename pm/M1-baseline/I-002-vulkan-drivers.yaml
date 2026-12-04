@@ -1,0 +1,25 @@
+id: I-002
+title: Install Mesa Vulkan drivers and verify the iGPU with vulkaninfo
+status: todo
+priority: high
+repo: local-ai-lab
+spec: Phases (agreed order), 1
+context: llama.cpp reaches the AMD integrated GPU through Vulkan, so the Mesa RADV driver must list it
+  as a Vulkan device first.
+scope:
+  in:
+  - mesa-vulkan-drivers, vulkan-tools, and the Vulkan headers and shader compiler the build needs
+  - vulkaninfo --summary showing the iGPU
+  out:
+  - ROCm
+acceptance:
+- text: vulkaninfo lists the Radeon iGPU as a Vulkan device on the RADV driver
+  done: false
+- text: The installed packages and the command to check are in the README
+  done: false
+links:
+  depends_on:
+  - I-001
+  related: []
+  duplicate_of: null
+notes: []

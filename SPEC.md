@@ -1,4 +1,6 @@
-# Handover: local-ai-lab
+# Spec: local-ai-lab
+
+The owner's handover of 2026-12-04, kept as the spec. Each phase is a milestone in `pm/`, and its "Done when" is the milestone's gate. Later changes are in git history.
 
 ## Context
 I'm Asim. This is a public learning lab (MIT license, github.com/asim3), same style as my openmetadata-dq-lab repo. It runs on my Beelink SER5 mini PC: Ubuntu 26.04 host, AMD Ryzen 5 5500U (12 threads) with Radeon "Lucienne" integrated graphics, 16 GB RAM shared with the iGPU. The BIOS reserves 4 GB for the GPU, so Ubuntu sees 11 GiB. My other repos' Docker stacks share that memory: with them up, about 6 GiB is free, so ask me to stop them before benchmarks. llama.cpp runs on the host, not in Docker; everything else is Docker per repo.

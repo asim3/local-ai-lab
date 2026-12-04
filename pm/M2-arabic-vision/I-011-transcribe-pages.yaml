@@ -1,0 +1,27 @@
+id: I-011
+title: Transcribe every sample page
+status: todo
+priority: high
+repo: local-ai-lab
+spec: Phases (agreed order), 2
+context: 'The second task: the text of each page. It is checked by eye, and against the dataset''s own
+  transcription when it has one.'
+scope:
+  in:
+  - A transcription prompt and a short script that runs every page
+  - Character error rate against ground truth, when the dataset has it
+  out:
+  - Fine-tuning
+  - Layout or table extraction
+acceptance:
+- text: Every page has a transcription stored beside the page
+  done: false
+- text: The owner has checked a sample of them by eye
+  done: false
+links:
+  depends_on:
+  - I-008
+  - I-009
+  related: []
+  duplicate_of: null
+notes: []

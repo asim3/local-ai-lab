@@ -1,0 +1,25 @@
+id: I-008
+title: Choose 10 to 20 openly licensed handwritten Arabic pages
+status: todo
+priority: high
+repo: local-ai-lab
+spec: Phases (agreed order), 2
+context: The repo is public, so no customer document can ever be used. The pages come from an openly licensed
+  public dataset, or are synthetic, and need several document types to classify.
+scope:
+  in:
+  - Comparing candidate datasets on licence, content and ground-truth transcriptions
+  - A download script, the licence and attribution in the README, and the label for each page
+  out:
+  - Customer documents
+  - Datasets whose licence forbids redistribution or is unclear
+acceptance:
+- text: The chosen source's licence allows its use in a public repo, and is cited
+  done: false
+- text: 10 to 20 pages are on disk with a document-type label each
+  done: false
+links:
+  depends_on: []
+  related: []
+  duplicate_of: null
+notes: []

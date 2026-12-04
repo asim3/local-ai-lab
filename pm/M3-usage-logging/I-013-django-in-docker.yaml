@@ -1,0 +1,24 @@
+id: I-013
+title: Django app in Docker that calls llama-server
+status: todo
+priority: high
+repo: local-ai-lab
+spec: Phases (agreed order), 3
+context: The offering will be a web app, so calls go through Django to llama-server's OpenAI-compatible
+  API, with llama-server on the host and Django in Docker.
+scope:
+  in:
+  - A compose file and a minimal Django project
+  - Reaching llama-server on the host from the container
+  out:
+  - Authentication beyond Django's own users
+  - A front end beyond Django admin
+acceptance:
+- text: docker compose up starts Django, and a call from it gets an answer from llama-server
+  done: false
+links:
+  depends_on:
+  - I-006
+  related: []
+  duplicate_of: null
+notes: []

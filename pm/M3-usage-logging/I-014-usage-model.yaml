@@ -1,0 +1,24 @@
+id: I-014
+title: Log each call's tokens and time in a usage model
+status: todo
+priority: high
+repo: local-ai-lab
+spec: Phases (agreed order), 3
+context: Customers will be estimated, and later billed, by tokens and time, so every call is logged. Tokens
+  are read from the server's usage field and never counted by the app.
+scope:
+  in:
+  - 'One model: user, customer, model name, prompt tokens, completion tokens, duration, timestamp'
+  - Streaming calls ask for usage with stream_options include_usage
+  out:
+  - Usage limits or quotas
+  - Dashboards
+acceptance:
+- text: Every call, streamed or not, writes one row with the server's token counts
+  done: false
+links:
+  depends_on:
+  - I-013
+  related: []
+  duplicate_of: null
+notes: []

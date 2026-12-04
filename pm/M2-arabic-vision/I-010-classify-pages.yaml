@@ -1,0 +1,22 @@
+id: I-010
+title: Classify every sample page by document type
+status: todo
+priority: high
+repo: local-ai-lab
+spec: Phases (agreed order), 2
+context: 'The first task of the offering: tell what kind of document a page is.'
+scope:
+  in:
+  - A fixed list of types, a prompt that answers with one of them, a short script that runs every page
+  out:
+  - Fine-tuning
+acceptance:
+- text: Every page has a predicted type beside its label, and the accuracy is recorded
+  done: false
+links:
+  depends_on:
+  - I-008
+  - I-009
+  related: []
+  duplicate_of: null
+notes: []

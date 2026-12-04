@@ -1,0 +1,25 @@
+id: I-003
+title: Build llama.cpp from source with Vulkan enabled
+status: todo
+priority: high
+repo: local-ai-lab
+spec: Phases (agreed order), 1
+context: The lab runs llama.cpp on the host, built from a pinned release so the numbers can be repeated.
+scope:
+  in:
+  - A script that clones a pinned llama.cpp release into llama.cpp/ (git-ignored) and builds it with GGML_VULKAN=ON
+  - The release tag recorded in the README
+  out:
+  - Docker images for llama.cpp
+  - CUDA, ROCm or other back ends
+acceptance:
+- text: llama-cli, llama-bench and llama-server are built
+  done: false
+- text: llama-cli --list-devices shows the Vulkan device
+  done: false
+links:
+  depends_on:
+  - I-002
+  related: []
+  duplicate_of: null
+notes: []

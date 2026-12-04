@@ -1,0 +1,22 @@
+id: I-018
+title: Compare Q4_K_M and Q8_0 on speed and Arabic accuracy
+status: todo
+priority: medium
+repo: local-ai-lab
+spec: Phases (agreed order), 4
+context: A larger quantisation may read Arabic handwriting better but run slower, and must fit in memory.
+scope:
+  in:
+  - Both quantisations of the vision model on the same pages
+  - Speed and accuracy side by side
+  out:
+  - Other quantisations
+acceptance:
+- text: The README compares the two on seconds per page and accuracy
+  done: false
+links:
+  depends_on:
+  - I-016
+  related: []
+  duplicate_of: null
+notes: []

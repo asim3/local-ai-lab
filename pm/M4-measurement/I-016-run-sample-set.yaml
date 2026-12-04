@@ -1,0 +1,22 @@
+id: I-016
+title: Run the full sample set through the Django app
+status: todo
+priority: high
+repo: local-ai-lab
+spec: Phases (agreed order), 4
+context: The measurements come from the usage table, so every page goes through the app for both tasks.
+scope:
+  in:
+  - Classification and transcription of every sample page through the app
+  out: []
+acceptance:
+- text: The usage table holds one row per page per task
+  done: false
+links:
+  depends_on:
+  - I-010
+  - I-011
+  - I-015
+  related: []
+  duplicate_of: null
+notes: []

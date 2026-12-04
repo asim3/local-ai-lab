@@ -1,0 +1,26 @@
+id: I-005
+title: Benchmark CPU-only against GPU-offloaded with llama-bench
+status: todo
+priority: high
+repo: local-ai-lab
+spec: Phases (agreed order), 1
+context: The phase's gate needs two tokens-per-second numbers. Other repos' Docker stacks share the memory,
+  so the owner stops them before the run.
+scope:
+  in:
+  - llama-bench with -ngl 0 and with all layers offloaded, prompt processing and generation
+  - The free memory at the time of the run
+  out:
+  - Tuning flags beyond threads and offload
+acceptance:
+- text: The owner has stopped the other Docker stacks for the run
+  done: false
+- text: CPU-only and GPU-offloaded tokens per second are recorded in the README, with the llama.cpp version
+    and command
+  done: false
+links:
+  depends_on:
+  - I-004
+  related: []
+  duplicate_of: null
+notes: []

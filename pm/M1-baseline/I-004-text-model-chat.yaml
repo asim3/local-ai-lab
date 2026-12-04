@@ -1,0 +1,24 @@
+id: I-004
+title: Download Qwen2.5 7B Instruct (Q4_K_M) and chat in llama-cli
+status: todo
+priority: high
+repo: local-ai-lab
+spec: Phases (agreed order), 1
+context: One known text model gives a baseline to compare the CPU and the iGPU on.
+scope:
+  in:
+  - A script that downloads the GGUF into models/ (git-ignored) and checks its SHA-256
+  - A short chat in llama-cli, in English and in Arabic
+  out:
+  - Other text models
+acceptance:
+- text: The model file's source URL and SHA-256 are recorded
+  done: false
+- text: llama-cli answers a prompt with the model offloaded to the iGPU
+  done: false
+links:
+  depends_on:
+  - I-003
+  related: []
+  duplicate_of: null
+notes: []

@@ -1,0 +1,25 @@
+id: I-006
+title: Start llama-server and show the usage field of one request
+status: todo
+priority: high
+repo: local-ai-lab
+spec: Phases (agreed order), 1
+context: Phase 3 reads tokens from the server's OpenAI-style usage field, so this proves the field is
+  there.
+scope:
+  in:
+  - llama-server on localhost with the text model
+  - One curl request to /v1/chat/completions and its usage field
+  out:
+  - Running llama-server as a service
+acceptance:
+- text: llama-server answers a curl request
+  done: false
+- text: The response's usage field (prompt, completion and total tokens) is shown in the README
+  done: false
+links:
+  depends_on:
+  - I-004
+  related: []
+  duplicate_of: null
+notes: []

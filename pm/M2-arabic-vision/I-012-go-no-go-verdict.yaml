@@ -1,0 +1,25 @@
+id: I-012
+title: Go or no-go verdict on a small local model for Arabic handwriting
+status: todo
+priority: high
+repo: local-ai-lab
+spec: Phases (agreed order), 2
+context: 'The phase''s gate: is a 7B local vision model good enough for the offering? It is the owner''s
+  decision, so it is presented as an artifact with Agree and Disagree.'
+scope:
+  in:
+  - A written verdict with the evidence from classification and transcription
+  - The phase 2 learning path in the README
+  out: []
+acceptance:
+- text: The owner has agreed to the written verdict
+  done: false
+- text: The README's phase 2 section holds the verdict and the learning path
+  done: false
+links:
+  depends_on:
+  - I-010
+  - I-011
+  related: []
+  duplicate_of: null
+notes: []

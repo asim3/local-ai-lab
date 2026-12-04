@@ -1,0 +1,26 @@
+id: I-001
+title: Detect the Beelink's CPU and integrated GPU
+status: todo
+priority: high
+repo: local-ai-lab
+spec: Phases (agreed order), 1
+context: 'Everything after this depends on what the machine really has: the CPU''s threads and instruction
+  sets, the integrated GPU, how much memory the BIOS gives it, and how much is free.'
+scope:
+  in:
+  - lscpu, lspci, the kernel driver in use, total and free memory, the GPU's memory carve-out
+  - A short hardware section in the README
+  out:
+  - Changing BIOS settings
+acceptance:
+- text: The CPU model, threads and AVX2 support are recorded
+  done: false
+- text: The integrated GPU is identified by lspci with its kernel driver
+  done: false
+- text: Total, visible and free memory, and the GPU's share, are recorded
+  done: false
+links:
+  depends_on: []
+  related: []
+  duplicate_of: null
+notes: []

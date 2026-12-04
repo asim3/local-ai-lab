@@ -1,0 +1,24 @@
+id: I-015
+title: Totals per customer and per user
+status: todo
+priority: medium
+repo: local-ai-lab
+spec: Phases (agreed order), 3
+context: 'The phase''s gate: totals per customer and per user are visible.'
+scope:
+  in:
+  - A group-by query shown in Django admin or a management command
+  - The phase 3 learning path in the README
+  out:
+  - Grafana or any dashboard
+acceptance:
+- text: Totals of tokens and time per customer and per user are visible
+  done: false
+- text: The README's phase 3 section holds the learning path
+  done: false
+links:
+  depends_on:
+  - I-014
+  related: []
+  duplicate_of: null
+notes: []

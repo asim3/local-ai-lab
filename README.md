@@ -19,8 +19,8 @@ Grafana or any dashboards, usage limits or quotas, vLLM or rented GPUs, producti
 
 ## Where to read what
 
-- [HANDOVER.md](HANDOVER.md): the brief this lab started from.
-- `pm/`: the phases as milestones and their issues.
+- [SPEC.md](SPEC.md): the owner's handover, kept as the spec: phases, rules and what is out of scope.
+- [pm/](pm/): the phases as milestones, and their issues, in the [pm-tree](https://pypi.org/project/pm-tree/) format.
 
 Each phase adds a short learning path and its recorded benchmark numbers here as it finishes.
 
