@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Secrets
+.env
+
+# Models and local builds: large, downloaded or built locally, never committed
+models/
+*.gguf
+llama.cpp/
