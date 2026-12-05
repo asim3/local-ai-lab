@@ -95,6 +95,40 @@ In these chats, with the desktop open, the iGPU read the prompt at 50 to 59 toke
 
 Without `-c`, llama.cpp sizes the context to the GPU's free memory. Here it cut the model's 131,072 tokens to 70,144, which took a 3,836 MiB cache beside the 4,168 MiB of weights. Pass `-c` to use less.
 
+### llama-server and the usage field
+
+`llama-server` serves the model over an OpenAI-style API. Here it listens on this machine only, with an 8,192-token context:
+
+```sh
+llama.cpp/build/bin/llama-server -m models/qwen2.5-7b-instruct-q4_k_m-00001-of-00002.gguf \
+    -ngl 99 -c 8192 --host 127.0.0.1 --port 8080
+curl -s http://127.0.0.1:8080/v1/chat/completions -H 'Content-Type: application/json' \
+    -d '{"messages":[{"role":"user","content":"Name three uses of a mini PC, one line each."}],"temperature":0}'
+```
+
+The response, on 2026-12-05, with the `id` and `created` fields left out:
+
+```json
+{
+  "choices": [{"finish_reason": "stop", "index": 0,
+               "message": {"role": "assistant", "content": "Home theater streaming and gaming."}}],
+  "model": "models/qwen2.5-7b-instruct-q4_k_m-00001-of-00002.gguf",
+  "system_fingerprint": "b1-1579b02",
+  "object": "chat.completion",
+  "usage": {"completion_tokens": 7, "prompt_tokens": 41, "total_tokens": 48,
+            "prompt_tokens_details": {"cached_tokens": 0}},
+  "timings": {"cache_n": 0, "prompt_n": 41, "prompt_ms": 786.715, "prompt_per_second": 52.1,
+              "predicted_n": 7, "predicted_ms": 769.619, "predicted_per_second": 7.8}
+}
+```
+
+- **`usage`** is what phase 3 logs: the server counts the tokens, so the app never has to. The 41 prompt tokens include the chat template Qwen wraps around the question.
+- **`timings`** is llama-server's own addition: the milliseconds spent reading the prompt and writing the answer. (The real response also has `prompt_per_token_ms` and `predicted_per_token_ms`; the per-second figures are rounded here.)
+- **Streaming:** with `"stream": true`, add `"stream_options": {"include_usage": true}`. The last chunk then has empty `choices` and carries `usage` and `timings`.
+- **The prompt cache:** sent the same question again, the server reported `"cached_tokens": 40` and read only 1 new token. A repeated prompt is read faster, and phase 4's measurement has to allow for that.
+
+The answer gives one line, not three: a 7B model at Q4_K_M follows instructions loosely.
+
 ## Out of scope
 
 Grafana or any dashboards, usage limits or quotas, vLLM or rented GPUs, production hardware specs, LiteLLM or any gateway.

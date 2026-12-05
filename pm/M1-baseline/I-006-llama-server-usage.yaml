@@ -1,6 +1,6 @@
 id: I-006
 title: Start llama-server and show the usage field of one request
-status: todo
+status: done
 priority: high
 repo: local-ai-lab
 spec: Phases (agreed order), 1
@@ -14,12 +14,16 @@ scope:
   - Running llama-server as a service
 acceptance:
 - text: llama-server answers a curl request
-  done: false
+  done: true
 - text: The response's usage field (prompt, completion and total tokens) is shown in the README
-  done: false
+  done: true
 links:
   depends_on:
   - I-004
   related: []
   duplicate_of: null
-notes: []
+notes:
+- date: "2026-12-05"
+  text: 'llama-server on 127.0.0.1:8080 with -c 8192 answered a curl request with usage 41 prompt, 7 completion,
+    48 total tokens, and a timings block. A streaming request with include_usage carried usage in its last
+    chunk. A repeated prompt reported 40 cached tokens. All in the README.'
