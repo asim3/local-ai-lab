@@ -55,6 +55,18 @@ vulkaninfo --summary    # the iGPU is listed with driverName = radv
 
 The compiler (`build-essential`, GCC 15.2) and `git` were already installed.
 
+### llama.cpp
+
+`scripts/build-llama-cpp.sh` clones llama.cpp's release `v1.1.1` (commit `1579b02`) into `llama.cpp/` and builds it with the Vulkan back end, without OpenSSL, tests or examples. The first build took 4 min 35 s on the 12 threads.
+
+```sh
+scripts/build-llama-cpp.sh
+llama.cpp/build/bin/llama-cli --list-devices
+#   Vulkan0: AMD Radeon Graphics (RADV RENOIR) (9757 MiB, 9240 MiB free)
+```
+
+llama.cpp sees the iGPU as one Vulkan device with 9,757 MiB, both of RADV's heaps together, and leaves out `llvmpipe`.
+
 ## Out of scope
 
 Grafana or any dashboards, usage limits or quotas, vLLM or rented GPUs, production hardware specs, LiteLLM or any gateway.
