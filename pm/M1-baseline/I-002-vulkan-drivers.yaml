@@ -1,6 +1,6 @@
 id: I-002
 title: Install Mesa Vulkan drivers and verify the iGPU with vulkaninfo
-status: blocked
+status: done
 priority: high
 repo: local-ai-lab
 spec: Phases (agreed order), 1
@@ -14,9 +14,9 @@ scope:
   - ROCm
 acceptance:
 - text: vulkaninfo lists the Radeon iGPU as a Vulkan device on the RADV driver
-  done: false
+  done: true
 - text: The installed packages and the command to check are in the README
-  done: false
+  done: true
 links:
   depends_on:
   - I-001
@@ -27,3 +27,7 @@ notes:
   text: 'Blocked until the owner runs, on the Beelink (needs his sudo password): sudo apt install -y vulkan-tools
     libvulkan-dev glslc spirv-headers cmake. Mesa 26.0.8 (RADV) and the Vulkan loader are already installed;
     the packages are the ones llama.cpp''s docs/build.md lists for Ubuntu, plus vulkan-tools and cmake.'
+- date: "2026-12-05"
+  text: 'The owner installed the packages. vulkaninfo lists GPU0 as AMD Radeon Graphics (RADV RENOIR),
+    an integrated GPU on the radv driver, Mesa 26.0.8, and GPU1 as llvmpipe, the software renderer.
+    The GPU''s local heap is 6.35 GiB.'
