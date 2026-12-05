@@ -1,6 +1,6 @@
 id: I-004
 title: Download Qwen2.5 7B Instruct (Q4_K_M) and chat in llama-cli
-status: todo
+status: done
 priority: high
 repo: local-ai-lab
 spec: Phases (agreed order), 1
@@ -13,12 +13,17 @@ scope:
   - Other text models
 acceptance:
 - text: The model file's source URL and SHA-256 are recorded
-  done: false
+  done: true
 - text: llama-cli answers a prompt with the model offloaded to the iGPU
-  done: false
+  done: true
 links:
   depends_on:
   - I-003
   related: []
   duplicate_of: null
-notes: []
+notes:
+- date: "2026-12-05"
+  text: 'Downloaded from Qwen/Qwen2.5-7B-Instruct-GGUF at commit bb5d59e, two parts, both SHA-256 checks
+    passed. llama-cli offloaded 29/29 layers to Vulkan0 and answered in English and Arabic at 7.9 tokens
+    per second. The English answer invents what GGUF stands for; the Arabic one is fluent with one slip.
+    Both are in the README.'

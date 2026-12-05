@@ -67,6 +67,34 @@ llama.cpp/build/bin/llama-cli --list-devices
 
 llama.cpp sees the iGPU as one Vulkan device with 9,757 MiB, both of RADV's heaps together, and leaves out `llvmpipe`.
 
+### First chat
+
+`scripts/download-model.sh qwen2.5-7b-q4` downloads Qwen2.5 7B Instruct at Q4_K_M from [Qwen's own GGUF repo](https://huggingface.co/Qwen/Qwen2.5-7B-Instruct-GGUF) (Apache 2.0), pinned to its commit `bb5d59e`. The model comes in two parts, 4.68 GB together. The script checks each part against the SHA-256 that Hugging Face lists, and [scripts/models.txt](scripts/models.txt) holds both URLs and hashes. The download took 11.5 minutes on 2026-12-05.
+
+```sh
+scripts/download-model.sh qwen2.5-7b-q4
+llama.cpp/build/bin/llama-cli -m models/qwen2.5-7b-instruct-q4_k_m-00001-of-00002.gguf \
+    -ngl 99 --temp 0 -st -p "In two sentences, what is a GGUF file?"
+```
+
+`-ngl 99` puts every layer on the iGPU (29 of 29), `--temp 0` picks the likeliest token each time, so the answer repeats, and `-st` answers once and exits. Given the first part, llama.cpp finds the second.
+
+> A GGUF file, or General Game Understanding Format file, is a data file format used to store model weights and other parameters for language models, particularly those developed by the company Qwen. It allows for efficient loading and usage of these models across various applications and platforms.
+
+The second sentence is right; the first is made up. GGUF is the model file format of llama.cpp and its ggml library, and has nothing to do with games or with Qwen. A 7B model states a wrong fact as confidently as a right one, and phase 2 has to watch for that.
+
+The same command with an Arabic prompt, "explain in two sentences what artificial intelligence is":
+
+> اشرح في جملتين ما هو الذكاء الاصطناعي.
+>
+> الذكاء الاصطناعي هو تقنية تسمح للأنظمة بالتعلم والتطور من خلال التعرض للمعلومات، مما يتيح لها اتخاذ قرارات أو إجراءات مشابهة للذكاء البشري. وهو يشمل مجموعة واسعة من التقنيات مثل التعلم الآلي والذكاء الصناعي العميق، والتي تمكن الأنظمة من التعامل مع البيانات المعقدة واتخاذ قرارات بناءً على هذه البيانات.
+
+Fluent and correct, apart from one slip: it lists "deep artificial intelligence" (الذكاء الصناعي العميق) where it means deep learning.
+
+In these chats, with the desktop open, the iGPU read the prompt at 50 to 59 tokens per second and wrote the answer at 7.9 tokens per second. These come from single short prompts; `llama-bench` measures speed properly.
+
+Without `-c`, llama.cpp sizes the context to the GPU's free memory. Here it cut the model's 131,072 tokens to 70,144, which took a 3,836 MiB cache beside the 4,168 MiB of weights. Pass `-c` to use less.
+
 ## Out of scope
 
 Grafana or any dashboards, usage limits or quotas, vLLM or rented GPUs, production hardware specs, LiteLLM or any gateway.
